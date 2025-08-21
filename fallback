@@ -1,0 +1,187 @@
+{
+  "name": "Fall back Model",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -496,
+        -112
+      ],
+      "id": "d9110706-159f-4406-b4a9-4c71de7aa15d",
+      "name": "When chat message received",
+      "webhookId": "fcfd34fa-1d38-45d9-af52-8494eac2f0f2"
+    },
+    {
+      "parameters": {
+        "hasOutputParser": true,
+        "needsFallback": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        -288,
+        -144
+      ],
+      "id": "171a869a-05b6-4c64-87e4-b5f87fdc9c2f",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatDeepSeek",
+      "typeVersion": 1,
+      "position": [
+        -224,
+        48
+      ],
+      "id": "5123ba32-f209-416d-9d1c-a786c1267258",
+      "name": "DeepSeek Chat Model",
+      "credentials": {
+        "deepSeekApi": {
+          "id": "pzFxJsf85XsGCxn9",
+          "name": "DeepSeek account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -352,
+        48
+      ],
+      "id": "edb5d404-106e-476d-9231-13ea5ed07cfe",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "mwBSN5tOdzw5chSd",
+          "name": "Sharon API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "numberOfItems": 1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserItemList",
+      "typeVersion": 1,
+      "position": [
+        16,
+        32
+      ],
+      "id": "95612544-d154-4c46-a78f-87e3e539dd60",
+      "name": "Item List Output Parser"
+    },
+    {
+      "parameters": {
+        "sendTo": "sharon.inbarani@gmail.com",
+        "subject": "5 Best schools in Coimbatore",
+        "emailType": "text",
+        "message": "=Dear Recipient,\n\nI hope this message finds you well.\n\nAs per your request, here are the results from the research:\n\n{{ $json['0'] }}\nThese schools are known for good academic performance, infrastructure, and extracurricular activities.\n\nIf you have any further questions or require additional details, please feel free to reach out.\n\nSincerely,\nResearch Bot\n\n",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        176,
+        -144
+      ],
+      "id": "11b44536-b3d1-4a43-ac59-8895902059b4",
+      "name": "Send a message",
+      "webhookId": "798eab4e-458f-4e01-8ff3-a2a704306b15",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "dVTn45RJj3JolZrQ",
+          "name": "sharon_jcs_mail"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DeepSeek Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Item List Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "31fe6ce8-575a-4957-97d7-33dcb81174ad",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "190fb5071ca3fe86f93b972bc98e47e4fd0322cb80f0739d20c765c8fdaaa2d2"
+  },
+  "id": "wbwfWA0ZSetrugTg",
+  "tags": []
+}
